@@ -1,0 +1,78 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Sun Mar 24 05:25:10 2024
+[*]
+[dumpfile] "\\wsl.localhost\Ubuntu\home\yichyun\ECE350\cpu-all\Test Files\Output Files\multdiv_bypass_test_slow.vcd"
+[dumpfile_mtime] "Sun Mar 24 05:20:04 2024"
+[dumpfile_size] 1653288
+[savefile] "\\wsl.localhost\Ubuntu\home\yichyun\ECE350\cpu-all\Test Files\Output Files\multdiv_bypass_test_slow.gtkw"
+[timestart] 0
+[size] 2194 1163
+[pos] -1 -1
+*-18.000000 49000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] Wrapper_tb.
+[treeopen] Wrapper_tb.CPU.
+[treeopen] Wrapper_tb.CPU.multdiv_unit.
+[treeopen] Wrapper_tb.CPU.multdiv_unit.d_counter.
+[treeopen] Wrapper_tb.CPU.multdiv_unit.d_counter.tff0.
+[treeopen] Wrapper_tb.CPU.multdiv_unit.m_counter.
+[treeopen] Wrapper_tb.CPU.multdiv_unit.m_counter.tff0.
+[sst_width] 197
+[signals_width] 228
+[sst_expanded] 1
+[sst_vpaned_height] 340
+@28
+Wrapper_tb.clock
+@420
+Wrapper_tb.CPU.aluOperandA[31:0]
+Wrapper_tb.CPU.aluOperandB[31:0]
+@28
+Wrapper_tb.CPU.ctrl_MULT
+Wrapper_tb.CPU.ctrl_DIV
+@29
+Wrapper_tb.CPU.is_mult
+@28
+[color] 2
+Wrapper_tb.CPU.is_div
+[color] 6
+Wrapper_tb.CPU.multdiv_ready
+Wrapper_tb.CPU.multdiv_unit.mult_ready
+Wrapper_tb.CPU.multdiv_unit.div_ready
+Wrapper_tb.CPU.multdiv_unit.m_en
+Wrapper_tb.CPU.multdiv_unit.d_en
+Wrapper_tb.CPU.multdiv_unit.m_counter.clr
+@420
+Wrapper_tb.CPU.multdiv_res[31:0]
+@28
+Wrapper_tb.CPU.multdiv_unit.d_counter.tff0.dff.q
+@420
+Wrapper_tb.CPU.data_writeReg[31:0]
+@28
+Wrapper_tb.CPU.multdiv_ovf
+Wrapper_tb.CPU.multdiv_clk
+Wrapper_tb.CPU.opcode_dx[4:0]
+Wrapper_tb.CPU.aluOp_dx[4:0]
+Wrapper_tb.CPU.multdiv_unit.isMult_out
+Wrapper_tb.CPU.reset
+Wrapper_tb.CPU.multdiv_unit.isMult.q
+Wrapper_tb.CPU.multdiv_unit.isMult_out
+@800022
+Wrapper_tb.CPU.multdiv_unit.m_counter.Q[3:0]
+@28
+(0)Wrapper_tb.CPU.multdiv_unit.m_counter.Q[3:0]
+(1)Wrapper_tb.CPU.multdiv_unit.m_counter.Q[3:0]
+(2)Wrapper_tb.CPU.multdiv_unit.m_counter.Q[3:0]
+(3)Wrapper_tb.CPU.multdiv_unit.m_counter.Q[3:0]
+@1001200
+-group_end
+@28
+Wrapper_tb.CPU.multdiv_unit.m_counter.tff0.o1
+Wrapper_tb.CPU.multdiv_unit.m_counter.tff0.o1
+Wrapper_tb.CPU.multdiv_unit.m_counter.tff0.a1
+Wrapper_tb.CPU.multdiv_unit.m_counter.tff0.a1
+Wrapper_tb.CPU.multdiv_unit.m_counter.tff0.a2
+Wrapper_tb.CPU.multdiv_unit.m_counter.tff0.q
+Wrapper_tb.CPU.multdiv_unit.ctrl_MULT
+Wrapper_tb.CPU.multdiv_unit.ctrl_DIV
+[pattern_trace] 1
+[pattern_trace] 0

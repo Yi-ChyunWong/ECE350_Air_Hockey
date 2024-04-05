@@ -1,0 +1,48 @@
+module regfile (
+	clock,
+	ctrl_writeEnable, ctrl_reset, ctrl_writeReg,
+	ctrl_readRegA, ctrl_readRegB, data_writeReg,
+	data_readRegA, data_readRegB
+);
+
+	input clock, ctrl_writeEnable, ctrl_reset;
+	input [4:0] ctrl_writeReg, ctrl_readRegA, ctrl_readRegB;
+	input [31:0] data_writeReg;
+
+	output [31:0] data_readRegA, data_readRegB;
+
+	// add your code here
+
+	// Source register signals
+	wire [31:0] rs_A, rs_B;
+
+	// Write register signals
+	wire [31:0] rw;
+
+	// Decoder for ReadRegA
+	assign rs_A = 1'b1 << ctrl_readRegA;
+	
+	// Decoder for ReadRegB
+	assign rs_B = 1'b1 << ctrl_readRegB;
+
+	// Decoder for WriteReg
+	assign rw = ctrl_writeEnable << ctrl_writeReg;
+	
+	// Register 0
+	assign data_readRegA = rs_A[0] ? 32'b0 : 32'bz;
+	assign data_readRegB = rs_B[0] ? 32'b0 : 32'bz;
+
+	// Register 1 to 31
+	genvar i;
+	generate
+		for (i = 1; i < 32; i = i + 1) begin : gen_reg_1_to_31
+			wire [31:0] Reg_Data;
+
+			reg_32 reg_32_bit(Reg_Data, data_writeReg, clock, rw[i], ctrl_reset);
+
+			assign data_readRegA = rs_A[i] ? Reg_Data : 32'bz;
+			assign data_readRegB = rs_B[i] ? Reg_Data : 32'bz;
+		end
+	endgenerate
+
+endmodule

@@ -1,0 +1,5 @@
+Reg: 10 Expected:           4 Actual:           0
+Reg: 11 Expected:         123 Actual:           0
+Reg: 12 Expected:         123 Actual:           0
+Reg: 13 Expected:         123 Actual:           0
+Reg: 14 Expected:         123 Actual:           0
