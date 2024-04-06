@@ -34,9 +34,6 @@ module Wrapper (clock, reset, LED, JA);
 		rData, regA, regB,
 		memAddr, memDataIn, memDataOut;
 		
-    
-    assign LED[0] = JA;
-
 	// ADD YOUR MEMORY FILE HERE
 	localparam INSTR_FILE = "jump_test";
 	
@@ -68,11 +65,20 @@ module Wrapper (clock, reset, LED, JA);
 		.ctrl_readRegA(rs1), .ctrl_readRegB(rs2), 
 		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB));
 						
+	wire ir_pulse_p1;
+	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, ~reset);
+	
+	wire p1_status;
 	// Processor Memory (RAM)
 	RAM ProcMem(.clk(clock), 
 		.wEn(mwe), 
 		.addr(memAddr[11:0]), 
 		.dataIn(memDataIn), 
-		.dataOut(memDataOut));
+		.dataOut(memDataOut),
+		.ir_sensor_pulse_p1(ir_pulse_p1),
+		.ir_p1_status(p1_status));
+
+	assign LED[0] = p1_status;
+	assign LED[1] = JA;
 
 endmodule
