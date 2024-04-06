@@ -24,10 +24,10 @@
  *
  **/
 
-module Wrapper (clock, reset, LED);
-	input clock, reset;
+module Wrapper (clock, reset, LED, JA);
+	input clock, reset, JA;
 	output [15:0] LED;
-
+	
 	wire rwe, mwe;
 	wire[4:0] rd, rs1, rs2;
 	wire[31:0] instAddr, instData, 
@@ -35,7 +35,7 @@ module Wrapper (clock, reset, LED);
 		memAddr, memDataIn, memDataOut;
 		
     
-    assign LED = instAddr[15:0];
+    assign LED[0] = JA;
 
 	// ADD YOUR MEMORY FILE HERE
 	localparam INSTR_FILE = "jump_test";
