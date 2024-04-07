@@ -82,7 +82,7 @@ module Wrapper (clock, reset, LED0, LED1, JA);
             LED0 <= 1'b1;
         end
     end
-    
+	
 	assign LED1 = JA;
 
 endmodule
