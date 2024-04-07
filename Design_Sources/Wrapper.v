@@ -24,9 +24,10 @@
  *
  **/
 
-module Wrapper (clock, reset, LED, JA);
+module Wrapper (clock, reset, LED0, LED1, JA);
 	input clock, reset, JA;
-	output [15:0] LED;
+	output reg LED0;
+	output LED1;
 	
 	wire rwe, mwe;
 	wire[4:0] rd, rs1, rs2;
@@ -74,11 +75,14 @@ module Wrapper (clock, reset, LED, JA);
 		.wEn(mwe), 
 		.addr(memAddr[11:0]), 
 		.dataIn(memDataIn), 
-		.dataOut(memDataOut),
-		.ir_sensor_pulse_p1(ir_pulse_p1),
-		.ir_p1_status(p1_status));
+		.dataOut(memDataOut));
 
-	assign LED[0] = p1_status;
-	assign LED[1] = JA;
+    always @(posedge clock) begin
+        if(ir_pulse_p1 == 1'b1) begin
+            LED0 <= 1'b1;
+        end
+    end
+    
+	assign LED1 = JA;
 
 endmodule

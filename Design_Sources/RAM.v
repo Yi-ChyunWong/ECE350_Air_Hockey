@@ -4,10 +4,7 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 4096) (
     input wire                     wEn,
     input wire [ADDRESS_WIDTH-1:0] addr,
     input wire [DATA_WIDTH-1:0]    dataIn,
-    output reg [DATA_WIDTH-1:0]    dataOut = 0,
-    
-    input wire                      ir_sensor_pulse_p1,
-    output reg                     ir_p1_status);
+    output reg [DATA_WIDTH-1:0]    dataOut = 0);
     
     reg[DATA_WIDTH-1:0] MemoryArray[0:DEPTH-1];
     
@@ -28,13 +25,15 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 4096) (
             dataOut <= MemoryArray[addr];
         end
     end
+    
+//    integer p1_addr = 1001;
+//    always @(posedge clk) begin
+//        if(ir_sensor_pulse_p1 == 1'b1) begin
+//            MemoryArray[p1_addr] <= ir_sensor_pulse_p1;
+//        end
+//    end
 
-    integer p1_addr = 1001;
-    always @(ir_sensor_pulse_p1) begin
-        MemoryArray[p1_addr] <= ir_sensor_pulse_p1;
-    end
-
-    always begin
-        ir_p1_status <= MemoryArray[p1_addr];
-    end
+//    always begin
+//        ir_p1_status <= MemoryArray[p1_addr];
+//    end
 endmodule
