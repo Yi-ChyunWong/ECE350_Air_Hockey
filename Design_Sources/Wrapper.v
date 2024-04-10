@@ -24,10 +24,11 @@
  *
  **/
 
-module Wrapper (clock, reset, LED0, LED1, LED2, JA);
+module Wrapper (clock, reset, LED0, LED1, LED2, LED14, LED15, LED12, LED, JA);
 	input clock, reset, JA;
 	output reg LED0;
-	output LED1, LED2;
+	output LED1, LED2, LED14, LED15, LED12;
+	output [6:0] LED;
 	
 	wire reset_actual;
 	assign reset_actual = reset;
@@ -39,7 +40,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, JA);
 		memAddr, memDataIn, memDataOut;
 		
 	// ADD YOUR MEMORY FILE HERE
-	localparam INSTR_FILE = "jump_test";
+	localparam INSTR_FILE = "test_break_beam";
 	
 	// Main Processing Unit
 	processor CPU(.clock(clock), .reset(reset_actual), 
@@ -67,7 +68,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, JA);
 		.ctrl_writeEnable(rwe), .ctrl_reset(reset_actual), 
 		.ctrl_writeReg(rd),
 		.ctrl_readRegA(rs1), .ctrl_readRegB(rs2), 
-		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB));
+		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB), .LED15(LED15), .LED14(LED14), .LED12(LED12));
 						
 	wire ir_pulse_p1;
 	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, reset_actual);
@@ -90,5 +91,6 @@ module Wrapper (clock, reset, LED0, LED1, LED2, JA);
     assign LED2 = p1_status;
 	
 	assign LED1 = JA;
-
+	
+	assign LED = instAddr[6:0];
 endmodule

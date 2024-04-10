@@ -2,7 +2,7 @@ module regfile (
 	clock,
 	ctrl_writeEnable, ctrl_reset, ctrl_writeReg,
 	ctrl_readRegA, ctrl_readRegB, data_writeReg,
-	data_readRegA, data_readRegB
+	data_readRegA, data_readRegB, LED15, LED14, LED12
 );
 
 	input clock, ctrl_writeEnable, ctrl_reset;
@@ -10,6 +10,7 @@ module regfile (
 	input [31:0] data_writeReg;
 
 	output [31:0] data_readRegA, data_readRegB;
+	output LED15, LED14, LED12;
 
 	// add your code here
 
@@ -42,6 +43,12 @@ module regfile (
 
 			assign data_readRegA = rs_A[i] ? Reg_Data : 32'bz;
 			assign data_readRegB = rs_B[i] ? Reg_Data : 32'bz;
+			
+			assign LED15 = (i == 1) ? Reg_Data[1] : 1'bz;
+            assign LED14 = (i == 1) ? Reg_Data[0] : 1'bz;
+            
+            assign LED12 = (i == 4) ? Reg_Data[0] : 1'bz;
+
 		end
 	endgenerate
 
