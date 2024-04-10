@@ -29,6 +29,9 @@ module Wrapper (clock, reset, LED0, LED1, JA);
 	output reg LED0;
 	output LED1;
 	
+	wire reset_actual;
+	assign reset_actual = reset;
+	
 	wire rwe, mwe;
 	wire[4:0] rd, rs1, rs2;
 	wire[31:0] instAddr, instData, 
@@ -39,7 +42,7 @@ module Wrapper (clock, reset, LED0, LED1, JA);
 	localparam INSTR_FILE = "jump_test";
 	
 	// Main Processing Unit
-	processor CPU(.clock(clock), .reset(~reset), 
+	processor CPU(.clock(clock), .reset(reset_actual), 
 								
 		// ROM
 		.address_imem(instAddr), .q_imem(instData),
@@ -61,13 +64,13 @@ module Wrapper (clock, reset, LED0, LED1, JA);
 	
 	// Register File
 	regfile RegisterFile(.clock(clock), 
-		.ctrl_writeEnable(rwe), .ctrl_reset(~reset), 
+		.ctrl_writeEnable(rwe), .ctrl_reset(reset_actual), 
 		.ctrl_writeReg(rd),
 		.ctrl_readRegA(rs1), .ctrl_readRegB(rs2), 
 		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB));
 						
 	wire ir_pulse_p1;
-	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, ~reset);
+	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, reset_actual);
 	
 	wire p1_status;
 	// Processor Memory (RAM)
@@ -78,9 +81,7 @@ module Wrapper (clock, reset, LED0, LED1, JA);
 		.dataOut(memDataOut));
 
     always @(posedge clock) begin
-        if(ir_pulse_p1 == 1'b1) begin
-            LED0 <= 1'b1;
-        end
+        LED0 <= ir_pulse_p1;
     end
 	
 	assign LED1 = JA;
