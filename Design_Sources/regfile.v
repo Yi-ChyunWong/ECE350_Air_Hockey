@@ -14,7 +14,7 @@ module regfile (
 	output LED15, LED14, LED12;
 	
 	output [6:0] JD;
-	output JC;
+	output reg [3:0] JC;
 
 	// add your code here
 
@@ -37,7 +37,8 @@ module regfile (
 	assign data_readRegA = rs_A[0] ? 32'b0 : 32'bz;
 	assign data_readRegB = rs_B[0] ? 32'b0 : 32'bz;
 	
-	wire [3:0] score_p1;
+    wire [3:0] score_p1, p1_d1, p1_d0;
+    reg [3:0] p1_display;
 
 	// Register 1 to 31
 	genvar i;
@@ -60,7 +61,36 @@ module regfile (
 		end
 	endgenerate
 	
-	seven_segment_decoder ssd(JD, score_p1);
-	assign JC = 1'b0;
+	integer clock_div_param = 8;
+	reg [12:0] counter = 0;
+	reg clock_divider;
+	always @(posedge clock) begin
+	   if(!counter[clock_div_param]) begin
+	       counter <= counter + 1;
+       end else begin
+           counter <= 1;
+           clock_divider <= ~clock_divider;
+       end
+    end
+	
+	reg seg_disp = 1'b0;
+	always @(posedge clock_divider) begin
+	   seg_disp <= ~seg_disp;
+    end
+    
+    double_digit_converter ddc(p1_d1, p1_d0, score_p1);
+        
+    always @(seg_disp) begin
+        if (seg_disp == 1'b1) begin
+            JC <= 4'b1110;
+            p1_display <= p1_d0;
+        end else begin
+            JC <= 4'b1101;
+            p1_display <= p1_d1;
+        end
+    end  
+   	
+	seven_segment_decoder ssd(JD, p1_display);
+	
 	
 endmodule

@@ -31,7 +31,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED14, LED15, LED12, LED, JA, JD
 	output [6:0] LED;
 	
 	output [6:0] JD;
-	output JC;
+	output [3:0] JC;
 	
 	wire reset_actual;
 	assign reset_actual = reset;
