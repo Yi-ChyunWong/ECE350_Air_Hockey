@@ -2,7 +2,8 @@ module regfile (
 	clock,
 	ctrl_writeEnable, ctrl_reset, ctrl_writeReg,
 	ctrl_readRegA, ctrl_readRegB, data_writeReg,
-	data_readRegA, data_readRegB, LED15, LED14, LED12
+	data_readRegA, data_readRegB, LED15, LED14, LED12,
+	JD, JC
 );
 
 	input clock, ctrl_writeEnable, ctrl_reset;
@@ -11,6 +12,9 @@ module regfile (
 
 	output [31:0] data_readRegA, data_readRegB;
 	output LED15, LED14, LED12;
+	
+	output [6:0] JD;
+	output JC;
 
 	// add your code here
 
@@ -32,6 +36,8 @@ module regfile (
 	// Register 0
 	assign data_readRegA = rs_A[0] ? 32'b0 : 32'bz;
 	assign data_readRegB = rs_B[0] ? 32'b0 : 32'bz;
+	
+	wire [3:0] score_p1;
 
 	// Register 1 to 31
 	genvar i;
@@ -47,9 +53,14 @@ module regfile (
 			assign LED15 = (i == 1) ? Reg_Data[1] : 1'bz;
             assign LED14 = (i == 1) ? Reg_Data[0] : 1'bz;
             
+            assign score_p1 = (i == 1) ? Reg_Data[3:0] : 4'bz;
+            
             assign LED12 = (i == 4) ? Reg_Data[0] : 1'bz;
 
 		end
 	endgenerate
-
+	
+	seven_segment_decoder ssd(JD, score_p1);
+	assign JC = 1'b0;
+	
 endmodule
