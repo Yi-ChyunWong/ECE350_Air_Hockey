@@ -24,11 +24,10 @@
  *
  **/
 
-module Wrapper (clock, reset, LED0, LED1, LED2, LED14, LED15, LED12, LED, JA, JA2, JD, JC);
+module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC);
 	input clock, reset, JA, JA2;
-	output LED0;
-	output LED1, LED2, LED14, LED15, LED12;
-	output [6:0] LED;
+	output LED0, LED1, LED2;
+	output [11:0] LED;
 	
 	output [6:0] JD;
 	output [3:0] JC;
@@ -43,7 +42,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED14, LED15, LED12, LED, JA, JA
 		memAddr, memDataIn, memDataOut;
 		
 	// ADD YOUR MEMORY FILE HERE
-	localparam INSTR_FILE = "test_break_beam";
+	localparam INSTR_FILE = "test_score_2_teams";
 	
 	// Main Processing Unit
 	processor CPU(.clock(clock), .reset(reset_actual), 
@@ -71,13 +70,15 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED14, LED15, LED12, LED, JA, JA
 		.ctrl_writeEnable(rwe), .ctrl_reset(reset_actual), 
 		.ctrl_writeReg(rd),
 		.ctrl_readRegA(rs1), .ctrl_readRegB(rs2), 
-		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB), .LED15(LED15), .LED14(LED14), .LED12(LED12),
-		.JD(JD), .JC(JC));
+		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB), 
+		.JD(JD), .JC(JC),
+		.LED(LED));
 						
-	wire ir_pulse_p1;
+	wire ir_pulse_p1, ir_pulse_p2;
 	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, reset_actual);
+	ir_sensor_pulse ir_pulse_gen_2(ir_pulse_p2, JA2, clock, 1'b1, reset_actual);
 	
-	wire p1_status;
+	wire p1_status, p2_status;
 	// Processor Memory (RAM)
 	RAM ProcMem(.clk(clock), 
 		.wEn(mwe), 
@@ -86,7 +87,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED14, LED15, LED12, LED, JA, JA
 		.dataOut(memDataOut),
 		.reset(reset),
 		.ir_sensor_pulse_p1(ir_pulse_p1),
-		.ir_p1_status(p1_status));
+		.ir_sensor_pulse_p2(ir_pulse_p2));
 
     // always @(posedge clock) begin
     //     LED0 <= ir_pulse_p1;
@@ -94,9 +95,9 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED14, LED15, LED12, LED, JA, JA
 
 	assign LED0 = JA2;
     
-    assign LED2 = p1_status;
+    // assign LED2 = p1_status;
 	
 	assign LED1 = JA;
 	
-	assign LED = instAddr[6:0];
+	// assign LED = instAddr[6:0];
 endmodule

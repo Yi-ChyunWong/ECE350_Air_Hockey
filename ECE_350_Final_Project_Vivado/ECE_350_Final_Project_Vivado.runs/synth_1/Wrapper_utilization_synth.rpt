@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
-| Date         : Wed Apr 17 15:53:55 2024
+| Date         : Wed Apr 17 23:40:42 2024
 | Host         : MSI running 64-bit major release  (build 9200)
 | Command      : report_utilization -file Wrapper_utilization_synth.rpt -pb Wrapper_utilization_synth.pb
 | Design       : Wrapper
@@ -30,11 +30,11 @@ Table of Contents
 +-------------------------+------+-------+-----------+-------+
 |        Site Type        | Used | Fixed | Available | Util% |
 +-------------------------+------+-------+-----------+-------+
-| Slice LUTs*             | 1483 |     0 |     63400 |  2.34 |
-|   LUT as Logic          | 1483 |     0 |     63400 |  2.34 |
+| Slice LUTs*             | 2115 |     0 |     63400 |  3.34 |
+|   LUT as Logic          | 2115 |     0 |     63400 |  3.34 |
 |   LUT as Memory         |    0 |     0 |     19000 |  0.00 |
-| Slice Registers         | 1508 |     0 |    126800 |  1.19 |
-|   Register as Flip Flop | 1508 |     0 |    126800 |  1.19 |
+| Slice Registers         | 2040 |     0 |    126800 |  1.61 |
+|   Register as Flip Flop | 2040 |     0 |    126800 |  1.61 |
 |   Register as Latch     |    0 |     0 |    126800 |  0.00 |
 | F7 Muxes                |   89 |     0 |     31700 |  0.28 |
 | F8 Muxes                |    0 |     0 |     15850 |  0.00 |
@@ -55,9 +55,9 @@ Table of Contents
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
-| 825   |          Yes |           - |        Reset |
+| 1346  |          Yes |           - |        Reset |
 | 0     |          Yes |         Set |            - |
-| 683   |          Yes |       Reset |            - |
+| 694   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -91,7 +91,7 @@ Table of Contents
 +-----------------------------+------+-------+-----------+-------+
 |          Site Type          | Used | Fixed | Available | Util% |
 +-----------------------------+------+-------+-----------+-------+
-| Bonded IOB                  |   28 |     0 |       210 | 13.33 |
+| Bonded IOB                  |   30 |     0 |       210 | 14.29 |
 | Bonded IPADs                |    0 |     0 |         2 |  0.00 |
 | PHY_CONTROL                 |    0 |     0 |         6 |  0.00 |
 | PHASER_REF                  |    0 |     0 |         6 |  0.00 |
@@ -147,18 +147,19 @@ Table of Contents
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDCE     |  825 |        Flop & Latch |
-| LUT6     |  697 |                 LUT |
-| FDRE     |  683 |        Flop & Latch |
-| LUT4     |  273 |                 LUT |
-| LUT2     |  252 |                 LUT |
-| LUT5     |  251 |                 LUT |
-| LUT3     |  173 |                 LUT |
+| FDCE     | 1346 |        Flop & Latch |
+| LUT6     | 1283 |                 LUT |
+| FDRE     |  694 |        Flop & Latch |
+| LUT2     |  296 |                 LUT |
+| LUT5     |  292 |                 LUT |
+| LUT4     |  287 |                 LUT |
+| LUT3     |  125 |                 LUT |
 | MUXF7    |   89 |               MuxFx |
-| OBUF     |   24 |                  IO |
-| LUT1     |    6 |                 LUT |
+| OBUF     |   21 |                  IO |
+| LUT1     |    7 |                 LUT |
+| OBUFT    |    5 |                  IO |
+| CARRY4   |    5 |          CarryLogic |
 | IBUF     |    4 |                  IO |
-| CARRY4   |    3 |          CarryLogic |
 | RAMB36E1 |    2 |        Block Memory |
 | BUFG     |    1 |               Clock |
 +----------+------+---------------------+

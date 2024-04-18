@@ -1,0 +1,9 @@
+D4 | A | F  | D3 | D2 | B
+
+
+
+E  | D | DP | C  | G  | D1
+
+
+FPGA: [D4:D1] = JC[3:0]
+      [A:G]   = JD[6:0]

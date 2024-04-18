@@ -2,8 +2,7 @@ module regfile (
 	clock,
 	ctrl_writeEnable, ctrl_reset, ctrl_writeReg,
 	ctrl_readRegA, ctrl_readRegB, data_writeReg,
-	data_readRegA, data_readRegB, LED15, LED14, LED12,
-	JD, JC
+	data_readRegA, data_readRegB, JD, JC, LED
 );
 
 	input clock, ctrl_writeEnable, ctrl_reset;
@@ -11,10 +10,11 @@ module regfile (
 	input [31:0] data_writeReg;
 
 	output [31:0] data_readRegA, data_readRegB;
-	output LED15, LED14, LED12;
+	// output LED15, LED14, LED12;
 	
 	output [6:0] JD;
 	output reg [3:0] JC;
+	output reg [11:0] LED;
 
 	// add your code here
 
@@ -38,7 +38,7 @@ module regfile (
 	assign data_readRegB = rs_B[0] ? 32'b0 : 32'bz;
 	
     wire [3:0] score_p1, p1_d1, p1_d0;
-    reg [3:0] p1_display;
+    wire [3:0] score_p2, p2_d1, p2_d0;
 
 	// Register 1 to 31
 	genvar i;
@@ -51,18 +51,19 @@ module regfile (
 			assign data_readRegA = rs_A[i] ? Reg_Data : 32'bz;
 			assign data_readRegB = rs_B[i] ? Reg_Data : 32'bz;
 			
-			assign LED15 = (i == 1) ? Reg_Data[1] : 1'bz;
-            assign LED14 = (i == 1) ? Reg_Data[0] : 1'bz;
+			// assign LED15 = (i == 1) ? Reg_Data[1] : 1'bz;
+            // assign LED14 = (i == 1) ? Reg_Data[0] : 1'bz;
             
             assign score_p1 = (i == 1) ? Reg_Data[3:0] : 4'bz;
+            assign score_p2 = (i == 2) ? Reg_Data[3:0] : 4'bz;
             
-            assign LED12 = (i == 4) ? Reg_Data[0] : 1'bz;
+            // assign LED12 = (i == 4) ? Reg_Data[0] : 1'bz;
 
 		end
 	endgenerate
 	
-	integer clock_div_param = 8;
-	reg [12:0] counter = 0;
+	integer clock_div_param = 18;
+	reg [18:0] counter = 0;
 	reg clock_divider;
 	always @(posedge clock) begin
 	   if(!counter[clock_div_param]) begin
@@ -73,24 +74,42 @@ module regfile (
        end
     end
 	
-	reg seg_disp = 1'b0;
+	reg [1:0] seg_disp = 2'b0;
 	always @(posedge clock_divider) begin
-	   seg_disp <= ~seg_disp;
+	   if (seg_disp == 2'b11) begin
+			seg_disp <= 2'b0;
+	   end else begin
+			seg_disp <= seg_disp + 2'b1;
+	   end
     end
     
-    double_digit_converter ddc(p1_d1, p1_d0, score_p1);
+    double_digit_converter ddc_p1(p1_d1, p1_d0, score_p1);
+    double_digit_converter ddc_p2(p2_d1, p2_d0, score_p2);
+
+	always @(posedge clock) begin
+		LED[11:8] <= score_p1;
+
+		LED[7:4] <= score_p2;
+	end
         
+	reg [3:0] ss_display;
     always @(seg_disp) begin
-        if (seg_disp == 1'b1) begin
+        if (seg_disp == 2'b0) begin
             JC <= 4'b1110;
-            p1_display <= p1_d0;
-        end else begin
+            ss_display <= p1_d0;
+        end else if (seg_disp == 2'b1) begin
             JC <= 4'b1101;
-            p1_display <= p1_d1;
+            ss_display <= p1_d1;
+        end else if (seg_disp == 2'b10) begin
+            JC <= 4'b1011;
+            ss_display <= p2_d0;
+        end else if (seg_disp == 2'b11) begin
+            JC <= 4'b0111;
+            ss_display <= p2_d1;
         end
     end  
    	
-	seven_segment_decoder ssd(JD, p1_display);
+	seven_segment_decoder ssd(JD, ss_display);
 	
 	
 endmodule
