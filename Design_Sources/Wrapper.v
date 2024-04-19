@@ -24,13 +24,14 @@
  *
  **/
 
-module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC);
+module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW);
 	input clock, reset, JA, JA2;
 	output LED0, LED1, LED2;
 	output [11:0] LED;
 	
-	output [6:0] JD;
-	output [3:0] JC;
+	output [4:0] JD;
+	output [7:0] JC;
+	input [1:0] SW;
 	
 	wire reset_actual;
 	assign reset_actual = reset;
@@ -75,8 +76,10 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC);
 		.LED(LED));
 						
 	wire ir_pulse_p1, ir_pulse_p2;
-	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, reset_actual);
-	ir_sensor_pulse ir_pulse_gen_2(ir_pulse_p2, JA2, clock, 1'b1, reset_actual);
+	// ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, reset_actual);
+	// ir_sensor_pulse ir_pulse_gen_2(ir_pulse_p2, JA2, clock, 1'b1, reset_actual); // commented out for testing
+	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, ~SW[0], clock, 1'b1, reset_actual);
+	ir_sensor_pulse ir_pulse_gen_2(ir_pulse_p2, ~SW[1], clock, 1'b1, reset_actual);
 	
 	wire p1_status, p2_status;
 	// Processor Memory (RAM)
@@ -93,11 +96,15 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC);
     //     LED0 <= ir_pulse_p1;
     // end
 
+/* commented for testing
 	assign LED0 = JA2;
     
     // assign LED2 = p1_status;
 	
 	assign LED1 = JA;
+*/
+    assign LED0 = ~SW[0];
+    assign LED1 = ~SW[1];
 	
 	// assign LED = instAddr[6:0];
 endmodule

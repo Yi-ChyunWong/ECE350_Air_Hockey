@@ -40,4 +40,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log test_push_button.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source test_push_button.tcl
+EAStep vivado -log test_colon.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source test_colon.tcl

@@ -12,8 +12,8 @@ module regfile (
 	output [31:0] data_readRegA, data_readRegB;
 	// output LED15, LED14, LED12;
 	
-	output [6:0] JD;
-	output reg [3:0] JC;
+	output reg [4:0] JD;
+	output [7:0] JC;
 	output reg [11:0] LED;
 
 	// add your code here
@@ -62,6 +62,7 @@ module regfile (
 		end
 	endgenerate
 	
+	// 18 for large 7 segment
 	integer clock_div_param = 18;
 	reg [18:0] counter = 0;
 	reg clock_divider;
@@ -95,21 +96,22 @@ module regfile (
 	reg [3:0] ss_display;
     always @(seg_disp) begin
         if (seg_disp == 2'b0) begin
-            JC <= 4'b1110;
+            JD <= 5'b01110;
             ss_display <= p1_d0;
         end else if (seg_disp == 2'b1) begin
-            JC <= 4'b1101;
+            JD <= 5'b01101;
             ss_display <= p1_d1;
         end else if (seg_disp == 2'b10) begin
-            JC <= 4'b1011;
+            JD <= 5'b01011;
             ss_display <= p2_d0;
         end else if (seg_disp == 2'b11) begin
-            JC <= 4'b0111;
+            JD <= 5'b00111;
             ss_display <= p2_d1;
         end
     end  
    	
-	seven_segment_decoder ssd(JD, ss_display);
+	assign JC[7] = 1'b1;
+	seven_segment_decoder ssd(JC[6:0], ss_display);
 	
 	
 endmodule
