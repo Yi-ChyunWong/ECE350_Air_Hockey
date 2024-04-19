@@ -24,7 +24,7 @@
  *
  **/
 
-module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW);
+module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce);
 	input clock, reset, JA, JA2;
 	output LED0, LED1, LED2;
 	output [11:0] LED;
@@ -32,6 +32,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW);
 	output [4:0] JD;
 	output [7:0] JC;
 	input [1:0] SW;
+	input deuce;
 	
 	wire reset_actual;
 	assign reset_actual = reset;
@@ -43,7 +44,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW);
 		memAddr, memDataIn, memDataOut;
 		
 	// ADD YOUR MEMORY FILE HERE
-	localparam INSTR_FILE = "test_score_2_teams";
+	localparam INSTR_FILE = "test_deuce";
 	
 	// Main Processing Unit
 	processor CPU(.clock(clock), .reset(reset_actual), 
@@ -72,8 +73,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW);
 		.ctrl_writeReg(rd),
 		.ctrl_readRegA(rs1), .ctrl_readRegB(rs2), 
 		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB), 
-		.JD(JD), .JC(JC),
-		.LED(LED));
+		.JD(JD), .JC(JC));
 						
 	wire ir_pulse_p1, ir_pulse_p2;
 	// ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, JA, clock, 1'b1, reset_actual);
@@ -90,7 +90,8 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW);
 		.dataOut(memDataOut),
 		.reset(reset),
 		.ir_sensor_pulse_p1(ir_pulse_p1),
-		.ir_sensor_pulse_p2(ir_pulse_p2));
+		.ir_sensor_pulse_p2(ir_pulse_p2),
+		.deuce(deuce), .deuce_led(LED[0]));
 
     // always @(posedge clock) begin
     //     LED0 <= ir_pulse_p1;
@@ -103,8 +104,9 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW);
 	
 	assign LED1 = JA;
 */
-    assign LED0 = ~SW[0];
-    assign LED1 = ~SW[1];
+    assign LED1 = ~SW[0];
+    assign LED2 = ~SW[1];
+	assign LED[1] = deuce;
 	
 	// assign LED = instAddr[6:0];
 endmodule

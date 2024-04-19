@@ -2,7 +2,7 @@ module regfile (
 	clock,
 	ctrl_writeEnable, ctrl_reset, ctrl_writeReg,
 	ctrl_readRegA, ctrl_readRegB, data_writeReg,
-	data_readRegA, data_readRegB, JD, JC, LED
+	data_readRegA, data_readRegB, JD, JC
 );
 
 	input clock, ctrl_writeEnable, ctrl_reset;
@@ -14,7 +14,6 @@ module regfile (
 	
 	output reg [4:0] JD;
 	output [7:0] JC;
-	output reg [11:0] LED;
 
 	// add your code here
 
@@ -86,12 +85,6 @@ module regfile (
     
     double_digit_converter ddc_p1(p1_d1, p1_d0, score_p1);
     double_digit_converter ddc_p2(p2_d1, p2_d0, score_p2);
-
-	always @(posedge clock) begin
-		LED[11:8] <= score_p1;
-
-		LED[7:4] <= score_p2;
-	end
         
 	reg [3:0] ss_display;
     always @(seg_disp) begin
