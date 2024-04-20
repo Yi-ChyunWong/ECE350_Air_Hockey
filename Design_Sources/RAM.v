@@ -10,7 +10,8 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 20) (
     input wire                     ir_sensor_pulse_p1,
     input wire                     ir_sensor_pulse_p2,
     input wire                     deuce,
-    output reg                    deuce_led);
+    output reg                     deuce_led,
+    input wire                     start_game_pulse);
     
     reg[DATA_WIDTH-1:0] MemoryArray[0:DEPTH-1];
     
@@ -27,12 +28,15 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 20) (
 
     integer p1_addr = 11;    
     integer p2_addr = 12;
-    integer deuce_gamemode = 9;    
+    integer deuce_gamemode = 9; 
+    integer start_game = 7;   
     always @(posedge clk) begin
         if (reset == 1'b1) begin
             for (i = 0; i < DEPTH; i = i + 1) begin
                 MemoryArray[i] <= 0;
             end
+        end else if(start_game_pulse == 1'b1) begin
+            MemoryArray[start_game] <= 1'b1;
         end
         else if(|{ir_sensor_pulse_p1, ir_sensor_pulse_p2} == 1'b1) begin
             MemoryArray[p1_addr] <= ir_sensor_pulse_p1 ? 1'b1 : MemoryArray[p1_addr];

@@ -24,7 +24,7 @@
  *
  **/
 
-module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce);
+module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce, BTNU);
 	input clock, reset, JA, JA2;
 	output LED0, LED1, LED2;
 	output [11:0] LED;
@@ -33,6 +33,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce)
 	output [7:0] JC;
 	input [1:0] SW;
 	input deuce;
+	input BTNU;
 	
 	wire reset_actual;
 	assign reset_actual = reset;
@@ -44,7 +45,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce)
 		memAddr, memDataIn, memDataOut;
 		
 	// ADD YOUR MEMORY FILE HERE
-	localparam INSTR_FILE = "test_deuce";
+	localparam INSTR_FILE = "test_deuce_endgame";
 	
 	// Main Processing Unit
 	processor CPU(.clock(clock), .reset(reset_actual), 
@@ -80,6 +81,9 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce)
 	// ir_sensor_pulse ir_pulse_gen_2(ir_pulse_p2, JA2, clock, 1'b1, reset_actual); // commented out for testing
 	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, ~SW[0], clock, 1'b1, reset_actual);
 	ir_sensor_pulse ir_pulse_gen_2(ir_pulse_p2, ~SW[1], clock, 1'b1, reset_actual);
+
+	wire start_game_pulse;
+	multdiv_pulse start_game(start_game_pulse, BTNU, clock, 1'b1, reset_actual);
 	
 	wire p1_status, p2_status;
 	// Processor Memory (RAM)
@@ -91,7 +95,8 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce)
 		.reset(reset),
 		.ir_sensor_pulse_p1(ir_pulse_p1),
 		.ir_sensor_pulse_p2(ir_pulse_p2),
-		.deuce(deuce), .deuce_led(LED[0]));
+		.deuce(deuce), .deuce_led(LED[0]),
+		.start_game_pulse(start_game_pulse));
 
     // always @(posedge clock) begin
     //     LED0 <= ir_pulse_p1;
