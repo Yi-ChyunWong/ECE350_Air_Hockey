@@ -11,7 +11,8 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 20) (
     input wire                     ir_sensor_pulse_p2,
     input wire                     deuce,
     output reg                     deuce_led,
-    input wire                     start_game_pulse);
+    input wire                     start_game_pulse,
+    output reg                     game_on_led);
     
     reg[DATA_WIDTH-1:0] MemoryArray[0:DEPTH-1];
     
@@ -53,6 +54,7 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 20) (
     
     always begin
         deuce_led <= MemoryArray[deuce_gamemode];
+        game_on_led <= MemoryArray[start_game];
     end
 
     // always begin

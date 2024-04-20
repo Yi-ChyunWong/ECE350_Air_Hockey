@@ -25,6 +25,12 @@ check_start_game:
 start_new_game:
     nop
     nop
+    sw $0, 11($0)
+    nop
+    nop
+    sw $0, 12($0)
+    nop
+    nop
     add $r1, $0, $0
     nop
     nop

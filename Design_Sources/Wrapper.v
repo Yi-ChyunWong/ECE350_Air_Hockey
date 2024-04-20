@@ -96,7 +96,8 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce,
 		.ir_sensor_pulse_p1(ir_pulse_p1),
 		.ir_sensor_pulse_p2(ir_pulse_p2),
 		.deuce(deuce), .deuce_led(LED[0]),
-		.start_game_pulse(start_game_pulse));
+		.start_game_pulse(start_game_pulse),
+		.game_on_led(LED0));
 
     // always @(posedge clock) begin
     //     LED0 <= ir_pulse_p1;
