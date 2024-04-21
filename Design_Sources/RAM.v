@@ -51,9 +51,10 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 20) (
 
     assign trigger_p2_special = (MemoryArray[start_game] == 1'b1) & (MemoryArray[special_gamemode]) &  (p2_special_pulse == 1'b1) & (MemoryArray[p2_special_record] == 1'b0);
 
-    wire p1_timer_on, p2_timer_on;
-    timer_30s p1_timer(p1_timer_on, trigger_p1_special, clk, reset);
-    timer_30s p2_timer(p2_timer_on, trigger_p2_special, clk, reset);
+    wire p1_timer_on, p2_timer_on; 
+    reg clear_timer_1, clear_timer_2;
+    timer_30s p1_timer(p1_timer_on, trigger_p1_special, clk, reset, clear_timer_1);
+    timer_30s p2_timer(p2_timer_on, trigger_p2_special, clk, reset, clear_timer_2);
 
     always @(posedge clk) begin
         if (reset == 1'b1) begin
@@ -85,9 +86,12 @@ module RAM #( parameter DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH = 20) (
             MemoryArray[deuce_gamemode] <= deuce_mode | special_mode;
             MemoryArray[special_gamemode] <= special_mode;
         end
+
+        clear_timer_1 <= ~MemoryArray[start_game];
+        clear_timer_2 <= ~MemoryArray[start_game];
         
-        MemoryArray[p1_timer_addr] <= p1_timer_on;
-        MemoryArray[p2_timer_addr] <= p2_timer_on;
+        MemoryArray[p1_timer_addr] <= (p1_timer_on & MemoryArray[special_gamemode] & MemoryArray[start_game]);
+        MemoryArray[p2_timer_addr] <= (p2_timer_on & MemoryArray[special_gamemode] & MemoryArray[start_game]);
     end
     
     always begin

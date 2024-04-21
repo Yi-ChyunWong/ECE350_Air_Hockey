@@ -1,10 +1,26 @@
 # r1  = p1_score
 # r2  = p2_score
+
+# r4  = special_mode_status
+# r5  = special_mode_memory_addr
+
 # r7  = start_game_status
+
 # r8  = deuce_status
 # r9  = deuce_memory_addr
+
+# r11 = p1_sensor
+# r12 = p2_sensor
+
 # r13 = 13
 # r14 = 14
+# r15 = 15
+
+# r16 = p1_timer
+# r17 = p1_timer_record
+
+# r18 = p2_timer
+# r19 = p2_timer_record
 
 nop
 nop
@@ -25,6 +41,18 @@ check_start_game:
 start_new_game:
     nop
     nop
+    sw $0, 16($0)
+    nop
+    nop
+    sw $0, 17($0)
+    nop
+    nop
+    sw $0, 18($0)
+    nop
+    nop
+    sw $0, 19($0)
+    nop
+    nop
     sw $0, 11($0)
     nop
     nop
@@ -35,6 +63,7 @@ start_new_game:
     nop
     nop
     add $r2, $0, $0
+    
     
 check_scores:
     nop
