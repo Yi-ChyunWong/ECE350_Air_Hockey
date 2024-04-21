@@ -6,4 +6,4 @@ REM          to be invoked for Vivado to track run status.
 REM Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 REM
 
-vivado -log test_colon.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source test_colon.tcl -notrace
+vivado -log test_timer.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source test_timer.tcl -notrace

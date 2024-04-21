@@ -24,7 +24,7 @@
  *
  **/
 
-module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce, BTNU);
+module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, BTNU, JB);
 	input clock, reset, JA, JA2;
 	output LED0, LED1, LED2;
 	output [11:0] LED;
@@ -32,8 +32,8 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce,
 	output [4:0] JD;
 	output [7:0] JC;
 	input [1:0] SW;
-	input deuce;
 	input BTNU;
+	input [1:0] JB;
 	
 	wire reset_actual;
 	assign reset_actual = reset;
@@ -95,7 +95,8 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce,
 		.reset(reset),
 		.ir_sensor_pulse_p1(ir_pulse_p1),
 		.ir_sensor_pulse_p2(ir_pulse_p2),
-		.deuce(deuce), .deuce_led(LED[0]),
+		.deuce_mode(~JB[0]), .special_mode(~JB[1]),
+		.deuce_led(LED[0]), .special_mode_led(LED[1]),
 		.start_game_pulse(start_game_pulse),
 		.game_on_led(LED0));
 
@@ -112,7 +113,6 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, deuce,
 */
     assign LED1 = ~SW[0];
     assign LED2 = ~SW[1];
-	assign LED[1] = deuce;
 	
 	// assign LED = instAddr[6:0];
 endmodule

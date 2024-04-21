@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Duke/Spring 2024/ECE_350_Final_Project/air-hockey-table-ece-350/Seven_Segment_Test/ssd_tester/ssd_tester.runs/synth_1/test_colon.tcl"
+  variable script "C:/Duke/Spring 2024/ECE_350_Final_Project/air-hockey-table-ece-350/Seven_Segment_Test/ssd_tester/ssd_tester.runs/synth_1/test_timer.tcl"
   variable category "vivado_synth"
 }
 
@@ -72,7 +72,6 @@ proc create_report { reportName command } {
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 5
 set_param xicom.use_bs_reader 1
-set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -87,7 +86,11 @@ set_property ip_output_repo {c:/Duke/Spring 2024/ECE_350_Final_Project/air-hocke
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_verilog -library xil_defaultlib {{C:/Duke/Spring 2024/ECE_350_Final_Project/air-hockey-table-ece-350/Seven_Segment_Test/test_colon.v}}
+read_verilog -library xil_defaultlib {
+  {C:/Duke/Spring 2024/ECE_350_Final_Project/air-hockey-table-ece-350/Design_Sources/dffe_ref.v}
+  {C:/Duke/Spring 2024/ECE_350_Final_Project/air-hockey-table-ece-350/Design_Sources/multdiv_pulse.v}
+  {C:/Duke/Spring 2024/ECE_350_Final_Project/air-hockey-table-ece-350/Seven_Segment_Test/test_timer.v}
+}
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
 # stitched into the results of this synthesis run. Any black boxes in the
@@ -104,17 +107,17 @@ set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top test_colon -part xc7a100tcsg324-1
+synth_design -top test_timer -part xc7a100tcsg324-1
 OPTRACE "synth_design" END { }
 
 
 OPTRACE "write_checkpoint" START { CHECKPOINT }
 # disable binary constraint mode for synth run checkpoints
 set_param constraints.enableBinaryConstraints false
-write_checkpoint -force -noxdef test_colon.dcp
+write_checkpoint -force -noxdef test_timer.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-create_report "synth_1_synth_report_utilization_0" "report_utilization -file test_colon_utilization_synth.rpt -pb test_colon_utilization_synth.pb"
+create_report "synth_1_synth_report_utilization_0" "report_utilization -file test_timer_utilization_synth.rpt -pb test_timer_utilization_synth.pb"
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]
