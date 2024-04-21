@@ -24,7 +24,7 @@
  *
  **/
 
-module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, BTNU, JB);
+module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, BTNU, JB, BTNL, BTNR);
 	input clock, reset, JA, JA2;
 	output LED0, LED1, LED2;
 	output [11:0] LED;
@@ -34,6 +34,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, BTNU, 
 	input [1:0] SW;
 	input BTNU;
 	input [1:0] JB;
+	input BTNL, BTNR;
 	
 	wire reset_actual;
 	assign reset_actual = reset;
@@ -82,8 +83,10 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, BTNU, 
 	ir_sensor_pulse ir_pulse_gen_1(ir_pulse_p1, ~SW[0], clock, 1'b1, reset_actual);
 	ir_sensor_pulse ir_pulse_gen_2(ir_pulse_p2, ~SW[1], clock, 1'b1, reset_actual);
 
-	wire start_game_pulse;
+	wire start_game_pulse, p1_special_pulse, p2_special_pulse;
 	multdiv_pulse start_game(start_game_pulse, BTNU, clock, 1'b1, reset_actual);
+	multdiv_pulse p1_special(p1_special_pulse, BTNL, clock, 1'b1, reset_actual);
+	multdiv_pulse p2_special(p2_special_pulse, BTNR, clock, 1'b1, reset_actual);
 	
 	wire p1_status, p2_status;
 	// Processor Memory (RAM)
@@ -97,6 +100,10 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, BTNU, 
 		.ir_sensor_pulse_p2(ir_pulse_p2),
 		.deuce_mode(~JB[0]), .special_mode(~JB[1]),
 		.deuce_led(LED[0]), .special_mode_led(LED[1]),
+		.p1_special_pulse(p1_special_pulse), 
+		.p2_special_pulse(p2_special_pulse),
+		.p1_timer_led(LED[3]),
+		.p2_timer_led(LED[4]),
 		.start_game_pulse(start_game_pulse),
 		.game_on_led(LED0));
 
