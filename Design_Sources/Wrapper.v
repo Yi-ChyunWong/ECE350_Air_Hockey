@@ -46,7 +46,7 @@ module Wrapper (clock, reset, LED0, LED1, LED2, LED, JA, JA2, JD, JC, SW, BTNU, 
 		memAddr, memDataIn, memDataOut;
 		
 	// ADD YOUR MEMORY FILE HERE
-	localparam INSTR_FILE = "test_deuce_endgame";
+	localparam INSTR_FILE = "test_special_mode";
 	
 	// Main Processing Unit
 	processor CPU(.clock(clock), .reset(reset_actual), 
