@@ -1,18 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1713655297">
-  <File Type="PA-TCL" Name="test_timer.tcl"/>
-  <File Type="RDS-PROPCONSTRS" Name="test_timer_drc_synth.rpt"/>
-  <File Type="REPORTS-TCL" Name="test_timer_reports.tcl"/>
-  <File Type="RDS-RDS" Name="test_timer.vds"/>
-  <File Type="RDS-UTIL" Name="test_timer_utilization_synth.rpt"/>
-  <File Type="RDS-UTIL-PB" Name="test_timer_utilization_synth.pb"/>
-  <File Type="RDS-DCP" Name="test_timer.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="test_timer_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="test_timer_timing_summary_synth.pb"/>
+<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1714002501">
+  <File Type="PA-TCL" Name="test_ir.tcl"/>
+  <File Type="RDS-PROPCONSTRS" Name="test_ir_drc_synth.rpt"/>
+  <File Type="REPORTS-TCL" Name="test_ir_reports.tcl"/>
+  <File Type="RDS-RDS" Name="test_ir.vds"/>
+  <File Type="RDS-UTIL" Name="test_ir_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="test_ir_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="test_ir.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="test_ir_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="test_ir_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1">
     <Filter Type="Srcs"/>
+    <File Path="$PPRDIR/../test_ir.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../test_two_pin_push_button.v">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PPRDIR/../../Design_Sources/dffe_ref.v">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -20,6 +36,7 @@
     </File>
     <File Path="$PPRDIR/../../Design_Sources/multdiv_pulse.v">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -27,6 +44,7 @@
     </File>
     <File Path="$PPRDIR/../test_timer.v">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -56,9 +74,17 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/test_two_pin_button.v">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="test_timer"/>
+      <Option Name="TopModule" Val="test_ir"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">

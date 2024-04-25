@@ -1,84 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1713655297">
-  <File Type="BITSTR-BMM" Name="test_timer_bd.bmm"/>
-  <File Type="OPT-METHODOLOGY-DRC" Name="test_timer_methodology_drc_opted.rpt"/>
-  <File Type="INIT-TIMING" Name="test_timer_timing_summary_init.rpt"/>
-  <File Type="ROUTE-PWR" Name="test_timer_power_routed.rpt"/>
-  <File Type="PA-TCL" Name="test_timer.tcl"/>
-  <File Type="OPT-TIMING" Name="test_timer_timing_summary_opted.rpt"/>
-  <File Type="OPT-DCP" Name="test_timer_opt.dcp"/>
-  <File Type="ROUTE-PWR-SUM" Name="test_timer_power_summary_routed.pb"/>
-  <File Type="REPORTS-TCL" Name="test_timer_reports.tcl"/>
-  <File Type="OPT-DRC" Name="test_timer_drc_opted.rpt"/>
-  <File Type="OPT-HWDEF" Name="test_timer.hwdef"/>
-  <File Type="PWROPT-DCP" Name="test_timer_pwropt.dcp"/>
-  <File Type="PWROPT-DRC" Name="test_timer_drc_pwropted.rpt"/>
-  <File Type="PWROPT-TIMING" Name="test_timer_timing_summary_pwropted.rpt"/>
-  <File Type="PLACE-DCP" Name="test_timer_placed.dcp"/>
-  <File Type="PLACE-IO" Name="test_timer_io_placed.rpt"/>
-  <File Type="PLACE-CLK" Name="test_timer_clock_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL" Name="test_timer_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL-PB" Name="test_timer_utilization_placed.pb"/>
-  <File Type="PLACE-CTRL" Name="test_timer_control_sets_placed.rpt"/>
-  <File Type="PLACE-SIMILARITY" Name="test_timer_incremental_reuse_placed.rpt"/>
-  <File Type="PLACE-PRE-SIMILARITY" Name="test_timer_incremental_reuse_pre_placed.rpt"/>
-  <File Type="PLACE-TIMING" Name="test_timer_timing_summary_placed.rpt"/>
-  <File Type="POSTPLACE-PWROPT-DCP" Name="test_timer_postplace_pwropt.dcp"/>
-  <File Type="BG-BIN" Name="test_timer.bin"/>
-  <File Type="POSTPLACE-PWROPT-TIMING" Name="test_timer_timing_summary_postplace_pwropted.rpt"/>
-  <File Type="PHYSOPT-DCP" Name="test_timer_physopt.dcp"/>
-  <File Type="PHYSOPT-DRC" Name="test_timer_drc_physopted.rpt"/>
-  <File Type="BITSTR-MSK" Name="test_timer.msk"/>
-  <File Type="PHYSOPT-TIMING" Name="test_timer_timing_summary_physopted.rpt"/>
-  <File Type="ROUTE-ERROR-DCP" Name="test_timer_routed_error.dcp"/>
-  <File Type="ROUTE-DCP" Name="test_timer_routed.dcp"/>
-  <File Type="ROUTE-BLACKBOX-DCP" Name="test_timer_routed_bb.dcp"/>
-  <File Type="ROUTE-DRC" Name="test_timer_drc_routed.rpt"/>
-  <File Type="ROUTE-DRC-PB" Name="test_timer_drc_routed.pb"/>
-  <File Type="ROUTE-DRC-RPX" Name="test_timer_drc_routed.rpx"/>
-  <File Type="BITSTR-MMI" Name="test_timer.mmi"/>
-  <File Type="ROUTE-METHODOLOGY-DRC" Name="test_timer_methodology_drc_routed.rpt"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="test_timer_methodology_drc_routed.rpx"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="test_timer_methodology_drc_routed.pb"/>
-  <File Type="ROUTE-PWR-RPX" Name="test_timer_power_routed.rpx"/>
-  <File Type="ROUTE-STATUS" Name="test_timer_route_status.rpt"/>
-  <File Type="ROUTE-STATUS-PB" Name="test_timer_route_status.pb"/>
-  <File Type="ROUTE-TIMINGSUMMARY" Name="test_timer_timing_summary_routed.rpt"/>
-  <File Type="ROUTE-TIMING-PB" Name="test_timer_timing_summary_routed.pb"/>
-  <File Type="ROUTE-TIMING-RPX" Name="test_timer_timing_summary_routed.rpx"/>
-  <File Type="ROUTE-SIMILARITY" Name="test_timer_incremental_reuse_routed.rpt"/>
-  <File Type="ROUTE-CLK" Name="test_timer_clock_utilization_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW" Name="test_timer_bus_skew_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW-PB" Name="test_timer_bus_skew_routed.pb"/>
-  <File Type="ROUTE-BUS-SKEW-RPX" Name="test_timer_bus_skew_routed.rpx"/>
-  <File Type="POSTROUTE-PHYSOPT-DCP" Name="test_timer_postroute_physopt.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="test_timer_postroute_physopt_bb.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="test_timer_timing_summary_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="test_timer_timing_summary_postroute_physopted.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="test_timer_timing_summary_postroute_physopted.rpx"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="test_timer_bus_skew_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="test_timer_bus_skew_postroute_physopted.pb"/>
-  <File Type="BG-BIT" Name="test_timer.bit"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="test_timer_bus_skew_postroute_physopted.rpx"/>
-  <File Type="BITSTR-RBT" Name="test_timer.rbt"/>
-  <File Type="BITSTR-NKY" Name="test_timer.nky"/>
-  <File Type="PDI-FILE" Name="test_timer.pdi"/>
-  <File Type="RCFI_FILE" Name="test_timer.rcfi"/>
-  <File Type="CFI_FILE" Name="test_timer.cfi"/>
-  <File Type="RNPI_FILE" Name="test_timer.rnpi"/>
-  <File Type="NPI_FILE" Name="test_timer.npi"/>
-  <File Type="RBD_FILE" Name="test_timer.rbd"/>
+<GenRun Id="impl_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1714002501">
+  <File Type="BITSTR-BMM" Name="test_ir_bd.bmm"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="test_ir_methodology_drc_opted.rpt"/>
+  <File Type="INIT-TIMING" Name="test_ir_timing_summary_init.rpt"/>
+  <File Type="ROUTE-PWR" Name="test_ir_power_routed.rpt"/>
+  <File Type="PA-TCL" Name="test_ir.tcl"/>
+  <File Type="OPT-TIMING" Name="test_ir_timing_summary_opted.rpt"/>
+  <File Type="OPT-DCP" Name="test_ir_opt.dcp"/>
+  <File Type="ROUTE-PWR-SUM" Name="test_ir_power_summary_routed.pb"/>
+  <File Type="REPORTS-TCL" Name="test_ir_reports.tcl"/>
+  <File Type="OPT-DRC" Name="test_ir_drc_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="test_ir.hwdef"/>
+  <File Type="PWROPT-DCP" Name="test_ir_pwropt.dcp"/>
+  <File Type="PWROPT-DRC" Name="test_ir_drc_pwropted.rpt"/>
+  <File Type="PWROPT-TIMING" Name="test_ir_timing_summary_pwropted.rpt"/>
+  <File Type="PLACE-DCP" Name="test_ir_placed.dcp"/>
+  <File Type="PLACE-IO" Name="test_ir_io_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="test_ir_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="test_ir_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="test_ir_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="test_ir_control_sets_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="test_ir_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="test_ir_incremental_reuse_pre_placed.rpt"/>
+  <File Type="PLACE-TIMING" Name="test_ir_timing_summary_placed.rpt"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="test_ir_postplace_pwropt.dcp"/>
+  <File Type="BG-BIN" Name="test_ir.bin"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="test_ir_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PHYSOPT-DCP" Name="test_ir_physopt.dcp"/>
+  <File Type="PHYSOPT-DRC" Name="test_ir_drc_physopted.rpt"/>
+  <File Type="BITSTR-MSK" Name="test_ir.msk"/>
+  <File Type="PHYSOPT-TIMING" Name="test_ir_timing_summary_physopted.rpt"/>
+  <File Type="ROUTE-ERROR-DCP" Name="test_ir_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="test_ir_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="test_ir_routed_bb.dcp"/>
+  <File Type="ROUTE-DRC" Name="test_ir_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="test_ir_drc_routed.pb"/>
+  <File Type="ROUTE-DRC-RPX" Name="test_ir_drc_routed.rpx"/>
+  <File Type="BITSTR-MMI" Name="test_ir.mmi"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="test_ir_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="test_ir_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="test_ir_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-PWR-RPX" Name="test_ir_power_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="test_ir_route_status.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="test_ir_route_status.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="test_ir_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-PB" Name="test_ir_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMING-RPX" Name="test_ir_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-SIMILARITY" Name="test_ir_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="test_ir_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW" Name="test_ir_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="test_ir_bus_skew_routed.pb"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="test_ir_bus_skew_routed.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="test_ir_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="test_ir_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="test_ir_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="test_ir_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="test_ir_timing_summary_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="test_ir_bus_skew_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="test_ir_bus_skew_postroute_physopted.pb"/>
+  <File Type="BG-BIT" Name="test_ir.bit"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="test_ir_bus_skew_postroute_physopted.rpx"/>
+  <File Type="BITSTR-RBT" Name="test_ir.rbt"/>
+  <File Type="BITSTR-NKY" Name="test_ir.nky"/>
+  <File Type="PDI-FILE" Name="test_ir.pdi"/>
+  <File Type="RCFI_FILE" Name="test_ir.rcfi"/>
+  <File Type="CFI_FILE" Name="test_ir.cfi"/>
+  <File Type="RNPI_FILE" Name="test_ir.rnpi"/>
+  <File Type="NPI_FILE" Name="test_ir.npi"/>
+  <File Type="RBD_FILE" Name="test_ir.rbd"/>
   <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
-  <File Type="BITSTR-LTX" Name="test_timer.ltx"/>
-  <File Type="BITSTR-SYSDEF" Name="test_timer.sysdef"/>
-  <File Type="BG-BGN" Name="test_timer.bgn"/>
-  <File Type="BG-DRC" Name="test_timer.drc"/>
-  <File Type="RDI-RDI" Name="test_timer.vdi"/>
+  <File Type="BITSTR-LTX" Name="test_ir.ltx"/>
+  <File Type="BITSTR-SYSDEF" Name="test_ir.sysdef"/>
+  <File Type="BG-BGN" Name="test_ir.bgn"/>
+  <File Type="BG-DRC" Name="test_ir.drc"/>
+  <File Type="RDI-RDI" Name="test_ir.vdi"/>
   <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1">
     <Filter Type="Srcs"/>
+    <File Path="$PPRDIR/../test_ir.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../test_two_pin_push_button.v">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PPRDIR/../../Design_Sources/dffe_ref.v">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -86,6 +102,7 @@
     </File>
     <File Path="$PPRDIR/../../Design_Sources/multdiv_pulse.v">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -93,6 +110,7 @@
     </File>
     <File Path="$PPRDIR/../test_timer.v">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -122,9 +140,17 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/test_two_pin_button.v">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="test_timer"/>
+      <Option Name="TopModule" Val="test_ir"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
