@@ -1,18 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1714002501">
-  <File Type="PA-TCL" Name="test_ir.tcl"/>
-  <File Type="RDS-PROPCONSTRS" Name="test_ir_drc_synth.rpt"/>
-  <File Type="REPORTS-TCL" Name="test_ir_reports.tcl"/>
-  <File Type="RDS-RDS" Name="test_ir.vds"/>
-  <File Type="RDS-UTIL" Name="test_ir_utilization_synth.rpt"/>
-  <File Type="RDS-UTIL-PB" Name="test_ir_utilization_synth.pb"/>
-  <File Type="RDS-DCP" Name="test_ir.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="test_ir_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="test_ir_timing_summary_synth.pb"/>
+<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1714058782">
+  <File Type="PA-TCL" Name="test_sd_card.tcl"/>
+  <File Type="RDS-PROPCONSTRS" Name="test_sd_card_drc_synth.rpt"/>
+  <File Type="REPORTS-TCL" Name="test_sd_card_reports.tcl"/>
+  <File Type="RDS-RDS" Name="test_sd_card.vds"/>
+  <File Type="RDS-UTIL" Name="test_sd_card_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="test_sd_card_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="test_sd_card.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="test_sd_card_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="test_sd_card_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1">
     <Filter Type="Srcs"/>
+    <File Path="$PPRDIR/../test_sd_card.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PPRDIR/../test_ir.v">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -84,7 +92,7 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="test_ir"/>
+      <Option Name="TopModule" Val="test_sd_card"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">

@@ -40,4 +40,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log test_ir.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source test_ir.tcl
+EAStep vivado -log test_sd_card.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source test_sd_card.tcl
