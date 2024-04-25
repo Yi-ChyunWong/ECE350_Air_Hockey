@@ -105,7 +105,7 @@ module Wrapper (clock, reset, JA, JA_LED, JB, JC, JD);
 		.addr(memAddr[11:0]), 
 		.dataIn(memDataIn), 
 		.dataOut(memDataOut),
-		.reset(reset),
+		.reset(reset_actual),
 		.ir_sensor_pulse_p1(ir_pulse_p1),
 		.ir_sensor_pulse_p2(ir_pulse_p2),
 		.deuce_mode(~JB[0]), .special_mode(~JB[1]),
